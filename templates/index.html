@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Abhivyakti</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(140deg, #cbb4ff, #8fb8ff);
+            color: white;
+            text-align: center;
+            min-height:100vh;
+            background-attachment: fixed;
+        }
+
+        /* TITLE */
+        h1 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 5.5rem;
+            margin: 20px 0 5px;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: rgba(255,255,255,0.9);
+}
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.08);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CAMERA */
+        img {
+            width: 650px;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        /* TEXT BOX */
+        #text {
+            font-size: 1.8rem;
+            padding: 15px 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+        }
+
+        /* BUTTONS */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .speak {
+            background: linear-gradient(45deg, #ffb6c1, #ffd6e0);
+        }
+
+        .backspace {
+            background: linear-gradient(45deg, #d4a5ff, #b9c6ff);
+        }
+
+        /* LIGHTER CLEAR BUTTON */
+        .clear {
+            background: linear-gradient(45deg, #ffb3c6, #ffd6d6);
+        }
+
+        .space {
+            background: linear-gradient(45deg, #a0e7e5, #b4f8c8);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Abhivyakti</h1>
+    <div class="subtitle">Solving problems with AI</div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+    <a href="/" class="nav-item">Home</a>
+    <a href="/about" class="nav-item">About Us</a>
+    <a href="/contact" class="nav-item">Contact Us</a>
+    </div>
+
+    <div class="container">
+
+        <!-- Camera -->
+        <img src="/video">
+
+        <!-- Text -->
+        <div id="text">Waiting...</div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button class="speak" onclick="speakText()">🔊 Speak</button>
+            <button class="backspace" onclick="backspace()">⌫ Backspace</button>
+            <button class="clear" onclick="clearText()">🧹 Clear</button>
+            <button class="space" onclick="addspace()">⎵ Space</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentText = "";
+
+        setInterval(async () => {
+            const res = await fetch("/get_text");
+            const data = await res.json();
+            currentText = data.text;
+
+            document.getElementById("text").innerText = currentText || "Waiting...";
+        }, 300);
+
+        function speakText() {
+            if (currentText.trim() !== "") {
+                const speech = new SpeechSynthesisUtterance(currentText);
+                window.speechSynthesis.speak(speech);
+            }
+        }
+
+        function backspace() {
+            fetch("/backspace", { method: "POST" });
+        }
+
+        function clearText() {
+            fetch("/clear", { method: "POST" });
+        }
+
+        function addspace() {
+            fetch("/space", { method: "POST" });
+        }
+    </script>
+
+</body>
+</html>

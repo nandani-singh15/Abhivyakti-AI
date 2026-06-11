@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us - Abhivyakti</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(140deg, #cbb4ff, #8fb8ff);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.5rem;
+            margin: 20px 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.05);
+        }
+
+        /* GUIDED BY PANEL */
+        .guide-panel {
+            width: 90%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .guide-panel h2 {
+            margin: 5px 0;
+            font-weight: 500;
+        }
+
+        /* CARD GRID */
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            width: 300px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* PROFILE CARD */
+        .profile-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+
+        .name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .reg {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Abhivyakti</h1>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item">Contact Us</a>
+    </div>
+
+    <!-- GUIDED BY PANEL -->
+    <div class="guide-panel">
+        <h2>Guided by: Dr. Shafiul Alom Ahmed</h2>
+        <h2>School of Computer Science and Engineering</h2>
+    </div>
+
+    <!-- ROW 1 (3 CARDS) -->
+    <div class="row">
+        <div class="card profile-card">
+            <img src="{{ url_for('static', filename='images/person1.png') }}" alt="Person 1">
+            <div class="name">Name: Tanishka Chauhan</div>
+            <div class="reg">Registration No: 24BCE10353</div>
+        </div>
+        <div class="card profile-card">
+            <img src="{{ url_for('static', filename='images/person2.png') }}" alt="Person 2">
+            <div class="name">Name: Nandani Singh</div>
+            <div class="reg">Registration No: 24BCE10882</div>
+        </div>
+        <div class="card profile-card">
+            <img src="{{ url_for('static', filename='images/person3.png') }}" alt="Person 3">
+            <div class="name">Name: Avika Gupta</div>
+            <div class="reg">Registration No: 24BCE10836</div>
+        </div>
+    </div>
+
+    <!-- ROW 2 (2 PROFILE CARDS) -->
+    <div class="row">
+        <div class="card profile-card">
+            <img src="{{ url_for('static', filename='images/person4.jpg') }}" alt="Person 4">
+            <div class="name">Name: Shaurya Gupta</div>
+            <div class="reg">Registration No: 24BCE10784</div>
+        </div>
+
+        <div class="card profile-card">
+            <img src="{{ url_for('static', filename='images/person5.jpg') }}" alt="Person 5">
+            <div class="name">Name: Akash Kumar</div>
+            <div class="reg">Registration No: 24BCE11815</div>
+        </div>
+    </div>
+
+</body>
+</html>
