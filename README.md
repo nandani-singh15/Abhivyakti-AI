@@ -86,3 +86,7 @@ python app.py
 ## Author
 
 Tanishka Chauhan
+Avika Gupta
+Nandani Singh
+Akash Kumar
+Shaurya Gupta
