@@ -83,10 +83,10 @@ python app.py
 * Text-to-speech integration
 * Deep learning-based gesture recognition
 
-## Author
+## Contributors
 
-Tanishka Chauhan
-Avika Gupta
-Nandani Singh
-Akash Kumar
-Shaurya Gupta
+- Tanishka Chauhan
+- Avika Gupta
+- Nandani Singh
+- Akash Kumar
+- Shaurya Gupta
